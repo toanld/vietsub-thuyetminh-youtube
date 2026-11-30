@@ -11,14 +11,14 @@ const DEFAULTS = {
   offset: 0,
   msKey: '',
   msRegion: '',
-  ttsEnabled: false,
+  ttsEnabled: true,
   ttsKey: '',
   ttsVoice: '',
   ttsVolume: 1,
   ttsRate: 1,
   ttsDuck: 1,
   muteVideo: false,
-  blockAds: false,
+  blockAds: true,
   voiceCut: false,
 };
 

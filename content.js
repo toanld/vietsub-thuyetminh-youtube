@@ -15,14 +15,14 @@
     hlColor: '#ffd84d',
     bgOpacity: 0.55,
     offset: 0,         // giây, + là chữ chạy sớm hơn
-    ttsEnabled: false,
+    ttsEnabled: true,
     ttsKey: '',
     ttsVoice: '',      // '' = giọng mặc định của server
     ttsVolume: 1,      // 0..1
     ttsRate: 1,        // tốc độ phát 0.5..2
     ttsDuck: 1,        // âm lượng video gốc khi đang đọc (1 = giữ nguyên)
     muteVideo: false,  // tắt tiếng YouTube, chỉ mở lại ở đoạn [Nhạc] / ♪
-    blockAds: false,   // bỏ qua quảng cáo video + ẩn quảng cáo hiển thị
+    blockAds: true,    // bỏ qua quảng cáo video + ẩn quảng cáo hiển thị
     voiceCut: false,   // khi đang đọc: lọc bỏ giọng nói gốc, giữ nhạc nền/hiệu ứng
   };
 

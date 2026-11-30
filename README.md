@@ -70,3 +70,8 @@ Trạng thái được lưu trong `chrome.storage.local`, cùng chỗ với popu
 - Tắt công tắc tổng thì extension ngừng toàn bộ: không hiện phụ đề, không đọc, trả lại tiếng video, không chặn quảng cáo, không đọc phụ đề livestream. Biểu tượng extension hiện chữ **OFF**. Nút **VI** vẫn còn trên player để bật lại.
 - Các lựa chọn riêng vẫn giữ nguyên: `content.js` lưu bản gốc trong `R`, còn `S` là cài đặt đang có hiệu lực. Bật lại công tắc tổng là mọi thứ trở về như trước.
 - Alt+V: nếu công tắc tổng đang tắt thì bật lại; nếu đang bật thì bật/tắt phụ đề dịch.
+
+## Mặc định khi mới cài
+- **Chặn quảng cáo** và **Đọc phụ đề (TTS)** được bật sẵn. TTS chỉ bắt đầu đọc khi đã nhập API key trong popup.
+- Các mục khác mặc định tắt: Tắt tiếng YouTube, Lọc giọng gốc.
+- Mặc định chỉ áp dụng cho mục người dùng chưa từng đổi. Mục đã đổi trong popup hoặc menu **VI** thì giữ giá trị đã lưu.

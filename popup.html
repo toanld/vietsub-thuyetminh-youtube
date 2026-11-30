@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<style>
+  body { width: 290px; margin: 0; padding: 14px; font: 13px/1.4 "Segoe UI", Roboto, Arial, sans-serif; color: #1d1d1f; }
+  h1 { font-size: 15px; margin: 0 0 10px; }
+  .status { background: #f2f2f5; border-radius: 8px; padding: 8px 10px; margin-bottom: 12px; min-height: 18px; }
+  .status.ok { background: #e7f6ec; color: #135c2b; }
+  .status.err { background: #fdecec; color: #8a1c1c; }
+  label.row { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin: 8px 0; }
+  label.row span.v { color: #666; font-variant-numeric: tabular-nums; min-width: 40px; text-align: right; }
+  input[type=range] { flex: 1; }
+  select, input[type=number] { padding: 3px 5px; }
+  input[type=number] { width: 64px; }
+  button { width: 100%; margin-top: 10px; padding: 7px; border: 0; border-radius: 8px; background: #1d1d1f; color: #fff; font-weight: 600; cursor: pointer; }
+  .hint { color: #777; font-size: 11.5px; margin-top: 8px; }
+  hr { border: 0; border-top: 1px solid #eee; margin: 10px 0; }
+  .head { display: flex; align-items: center; justify-content: space-between; margin-bottom: 10px; }
+  .head h1 { margin: 0; }
+  .master { position: relative; display: inline-block; width: 44px; height: 24px; cursor: pointer; }
+  .master input { position: absolute; opacity: 0; inset: 0; margin: 0; cursor: pointer; }
+  .master .track { position: absolute; inset: 0; border-radius: 12px; background: #c7c7cc; transition: background .15s; pointer-events: none; }
+  .master .track::after { content: ""; position: absolute; top: 3px; left: 3px; width: 18px; height: 18px; border-radius: 50%; background: #fff; box-shadow: 0 1px 3px rgba(0,0,0,.3); transition: transform .15s; }
+  .master input:checked + .track { background: #34c759; }
+  .master input:checked + .track::after { transform: translateX(20px); }
+  .off-note { display: none; background: #fff4e5; color: #8a5300; border-radius: 8px; padding: 8px 10px; margin-bottom: 12px; }
+  body.master-off .off-note { display: block; }
+  body.master-off .rest { opacity: .45; }
+</style>
+</head>
+<body>
+  <div class="head">
+    <h1>🎤 Karaoke Sub</h1>
+    <label class="master" title="Bật/tắt toàn bộ extension"><input type="checkbox" id="master"><span class="track"></span></label>
+  </div>
+  <div id="status" class="status">…</div>
+  <div class="off-note">Extension đang tắt. Các cài đặt bên dưới vẫn được giữ, bật lại là dùng tiếp.</div>
+  <div class="rest">
+
+  <label class="row"><span>Bật phụ đề karaoke</span><input type="checkbox" id="enabled"></label>
+  <label class="row"><span>Chặn quảng cáo YouTube</span><input type="checkbox" id="blockAds"></label>
+  <label class="row"><span>Ngôn ngữ đích</span>
+    <select id="targetLang">
+      <option value="vi">Tiếng Việt</option>
+      <option value="en">English</option>
+      <option value="zh-Hans">中文 (giản thể)</option>
+      <option value="zh-Hant">中文 (phồn thể)</option>
+      <option value="ja">日本語</option>
+      <option value="ko">한국어</option>
+    </select>
+  </label>
+  <hr>
+  <label class="row"><span>Cỡ chữ</span><input type="range" id="fontSize" min="16" max="60" step="1"><span class="v" id="fontSize_v"></span></label>
+  <label class="row"><span>Vị trí</span><input type="range" id="bottom" min="2" max="45" step="1"><span class="v" id="bottom_v"></span></label>
+  <label class="row"><span>Nền mờ</span><input type="range" id="bgOpacity" min="0" max="1" step="0.05"><span class="v" id="bgOpacity_v"></span></label>
+  <label class="row"><span>Màu tô</span><input type="color" id="hlColor"></label>
+  <label class="row"><span>Lệch thời gian (giây)</span><input type="number" id="offset" min="-10" max="10" step="0.1"></label>
+  <label class="row"><span>Hiện dòng kế tiếp</span><input type="checkbox" id="showNext"></label>
+  <label class="row"><span>Ẩn phụ đề gốc YouTube</span><input type="checkbox" id="hideNative"></label>
+
+  <hr>
+  <h2 style="font-size:13px;margin:0 0 4px">🔊 Đọc phụ đề (TTS)</h2>
+  <label class="row"><span>Bật đọc phụ đề</span><input type="checkbox" id="ttsEnabled"></label>
+  <label class="row"><span>API key</span><input type="password" id="ttsKey" placeholder="secret key" autocomplete="off" style="width:150px"></label>
+  <label class="row"><span>Giọng</span><select id="ttsVoice" style="width:150px"><option value="">Mặc định</option></select></label>
+  <label class="row"><span>Âm lượng đọc</span><input type="range" id="ttsVolume" min="0" max="1" step="0.05"><span class="v" id="ttsVolume_v"></span></label>
+  <label class="row"><span>Tốc độ đọc</span><input type="range" id="ttsRate" min="0.5" max="2" step="0.05"><span class="v" id="ttsRate_v"></span></label>
+  <label class="row"><span>Tiếng video khi đọc</span><input type="range" id="ttsDuck" min="0" max="1" step="0.05"><span class="v" id="ttsDuck_v"></span></label>
+  <label class="row"><span>Lọc giọng nói gốc khi đọc<br><small style="color:#777">giữ nhạc nền, hiệu ứng</small></span><input type="checkbox" id="voiceCut"></label>
+  <label class="row"><span>Tắt tiếng YouTube<br><small style="color:#777">chỉ mở tiếng ở đoạn [Nhạc] / ♪</small></span><input type="checkbox" id="muteVideo"></label>
+  <div id="ttsStatus" class="hint" style="margin-top:2px"></div>
+  <hr>
+  <div class="hint" style="margin-top:0">Khi YouTube chặn bản dịch, extension tự dịch bằng Google. Nhập key <b>Microsoft Translator</b> (Azure, gói miễn phí) để dùng Microsoft thay thế:</div>
+  <label class="row"><span>Key</span><input type="password" id="msKey" placeholder="(không bắt buộc)" style="width:150px"></label>
+  <label class="row"><span>Region</span><input type="text" id="msRegion" placeholder="vd: southeastasia" style="width:150px"></label>
+
+  <button id="reload">Tải lại phụ đề</button>
+  <div class="hint">Phím tắt <b>Alt+V</b> để bật/tắt nhanh. Lệch dương = chữ chạy sớm hơn.</div>
+  </div>
+  <script src="popup.js"></script>
+</body>
+</html>

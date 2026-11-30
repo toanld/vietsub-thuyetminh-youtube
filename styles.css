@@ -1,0 +1,163 @@
+.vks-overlay {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: var(--vks-bottom, 12%);
+  z-index: 40;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.25em;
+  pointer-events: none;
+  font-family: "Be Vietnam Pro", "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  font-size: 30px;
+  transition: bottom 0.2s ease;
+}
+
+/* Chế độ chặn quảng cáo: ẩn quảng cáo hiển thị (banner, trong danh sách, cạnh video) */
+html.vks-noads #masthead-ad,
+html.vks-noads #player-ads,
+html.vks-noads ytd-ad-slot-renderer,
+html.vks-noads ytd-banner-promo-renderer,
+html.vks-noads ytd-statement-banner-renderer,
+html.vks-noads ytd-in-feed-ad-layout-renderer,
+html.vks-noads ytd-promoted-sparkles-web-renderer,
+html.vks-noads ytd-promoted-video-renderer,
+html.vks-noads ytd-display-ad-renderer,
+html.vks-noads ytd-compact-promoted-video-renderer,
+html.vks-noads ytd-engagement-panel-section-list-renderer[target-id="engagement-panel-ads"],
+html.vks-noads ytd-rich-item-renderer:has(> #content > ytd-ad-slot-renderer),
+html.vks-noads .ytp-ad-overlay-container,
+html.vks-noads .ytp-ad-image-overlay {
+  display: none !important;
+}
+
+/* Khi thanh điều khiển của YouTube đang hiện thì đẩy phụ đề lên */
+#movie_player:not(.ytp-autohide) .vks-overlay {
+  bottom: calc(var(--vks-bottom, 12%) + 54px);
+}
+
+.vks-line {
+  max-width: 86%;
+  text-align: center;
+  line-height: 1.35;
+  padding: 0.1em 0.5em 0.14em;
+  border-radius: 0.3em;
+  background: var(--vks-bg, rgba(0, 0, 0, 0.55));
+}
+
+.vks-cur {
+  font-weight: 700;
+  letter-spacing: 0.01em;
+}
+
+.vks-next {
+  font-size: 0.66em;
+  font-weight: 500;
+  color: rgba(255, 255, 255, 0.72);
+}
+
+/* Từng chữ: tô màu từ trái sang phải theo --p */
+.vks-w {
+  --p: 0%;
+  background-image: linear-gradient(
+    90deg,
+    var(--vks-hl, #ffd84d) var(--p),
+    #ffffff var(--p)
+  );
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+/* Ẩn phụ đề gốc của YouTube khi đang dùng karaoke */
+.vks-hide-native .ytp-caption-window-container {
+  display: none !important;
+}
+
+/* Shorts: khung dọc hẹp, đẩy phụ đề lên trên phần tiêu đề/kênh ở đáy video */
+#shorts-player .vks-overlay {
+  bottom: calc(var(--vks-bottom, 12%) + 14%);
+}
+#shorts-player .vks-line {
+  max-width: 92%;
+}
+
+/* ---------- Nút "VI" trên player + menu bật/tắt ---------- */
+.vks-btn {
+  display: inline-flex !important;
+  align-items: center;
+  justify-content: center;
+  vertical-align: top;
+  opacity: 0.6;
+}
+.vks-btn.vks-on { opacity: 1; }
+.vks-btn-label {
+  font: 700 13px/1 "Segoe UI", Roboto, Arial, sans-serif;
+  color: #fff;
+  border: 2px solid currentColor;
+  border-radius: 4px;
+  padding: 2px 4px;
+}
+.vks-btn.vks-on .vks-btn-label { color: var(--vks-hl, #ffd84d); }
+.vks-btn-float {
+  position: absolute;
+  top: 12px;
+  left: 12px;
+  z-index: 60;
+  width: auto !important;
+  height: auto !important;
+  padding: 4px !important;
+  background: rgba(0, 0, 0, 0.45) !important;
+  border-radius: 6px;
+}
+.vks-menu {
+  position: absolute;
+  right: 12px;
+  bottom: 60px;
+  z-index: 70;
+  min-width: 250px;
+  padding: 6px 0;
+  border-radius: 12px;
+  background: rgba(28, 28, 28, 0.92);
+  color: #eee;
+  font: 13px/1.3 "Segoe UI", Roboto, Arial, sans-serif;
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.4);
+}
+#shorts-player .vks-menu { top: 52px; left: 12px; right: auto; bottom: auto; }
+.vks-menu[hidden] { display: none; }
+.vks-item {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 14px;
+  cursor: pointer;
+  user-select: none;
+}
+.vks-item:hover { background: rgba(255, 255, 255, 0.1); }
+.vks-label { flex: 1; }
+.vks-note { color: #f99; font-size: 11px; }
+.vks-switch {
+  position: relative;
+  width: 30px;
+  height: 16px;
+  border-radius: 8px;
+  background: #717171;
+  transition: background 0.15s;
+}
+.vks-switch::after {
+  content: "";
+  position: absolute;
+  top: 2px;
+  left: 2px;
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  background: #fff;
+  transition: transform 0.15s;
+}
+.vks-checked .vks-switch { background: #3ea6ff; }
+.vks-checked .vks-switch::after { transform: translateX(14px); }
+
+.vks-item[data-k="master"] { font-weight: 600; border-bottom: 1px solid rgba(255, 255, 255, 0.12); margin-bottom: 4px; padding-bottom: 10px; }
+.vks-item.vks-disabled { opacity: 0.4; }

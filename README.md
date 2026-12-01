@@ -75,3 +75,9 @@ Trạng thái được lưu trong `chrome.storage.local`, cùng chỗ với popu
 - **Chặn quảng cáo** và **Đọc phụ đề (TTS)** được bật sẵn. TTS chỉ bắt đầu đọc khi đã nhập API key trong popup.
 - Các mục khác mặc định tắt: Tắt tiếng YouTube, Lọc giọng gốc.
 - Mặc định chỉ áp dụng cho mục người dùng chưa từng đổi. Mục đã đổi trong popup hoặc menu **VI** thì giữ giá trị đã lưu.
+
+## Dịch từ khoá tìm kiếm (`search.js`)
+- Gõ vào ô tìm kiếm YouTube, ví dụ "cách nấu phở bò". Sau khoảng 0.5s, dải **Tìm bằng:** hiện ở đầu khung gợi ý, gồm các bản dịch: 🇬🇧 How to cook beef pho · 🇯🇵 牛肉のフォーの作り方 · 🇨🇳 如何煮牛肉河粉 · 🇰🇷 쇠고기 포 요리하는 법.
+- Bấm một bản dịch là tìm ngay bằng bản dịch đó. Trang không tải lại, vì extension đặt từ khoá rồi bấm nút tìm của YouTube.
+- Popup → **Tìm kiếm**: bật/tắt chức năng này và chọn ngôn ngữ (mã cách nhau dấu phẩy, mặc định `en,ja,zh-CN,ko`, tối đa 8).
+- Bản dịch trùng với từ khoá (đã cùng ngôn ngữ) thì không hiện. Dịch qua `background.js`: dùng Microsoft nếu có key, nếu không thì Google. Kết quả được nhớ tạm để gõ lại không phải dịch lại.

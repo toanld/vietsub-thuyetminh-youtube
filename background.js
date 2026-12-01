@@ -45,7 +45,9 @@ async function msTranslate(texts, tl, key, region) {
   for (let i = 0; i < texts.length; i += 100) {
     const chunk = texts.slice(i, i + 100);
     const u = new URL(MS);
-    u.search = new URLSearchParams({ 'api-version': '3.0', to: tl });
+    // Microsoft dùng zh-Hans / zh-Hant thay cho zh-CN / zh-TW
+    const msTo = { 'zh-CN': 'zh-Hans', 'zh-TW': 'zh-Hant' }[tl] || tl;
+    u.search = new URLSearchParams({ 'api-version': '3.0', to: msTo });
     const headers = { 'Content-Type': 'application/json', 'Ocp-Apim-Subscription-Key': key };
     if (region) headers['Ocp-Apim-Subscription-Region'] = region;
     const r = await fetch(u, { method: 'POST', headers, body: JSON.stringify(chunk.map((Text) => ({ Text }))) });

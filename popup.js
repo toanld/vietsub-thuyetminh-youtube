@@ -18,6 +18,8 @@ const DEFAULTS = {
   ttsRate: 1,
   ttsDuck: 1,
   muteVideo: false,
+  searchTranslate: true,
+  searchLangs: 'en,ja,zh-CN,ko',
   blockAds: true,
   voiceCut: false,
 };

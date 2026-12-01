@@ -1,7 +1,7 @@
 {
   "manifest_version": 3,
   "name": "YouTube Karaoke Sub (VI)",
-  "version": "0.3.0",
+  "version": "0.4.0",
   "description": "Tự lấy phụ đề YouTube, dịch sang tiếng Việt nếu chưa có và hiển thị kiểu karaoke.",
   "permissions": [
     "storage"
@@ -22,7 +22,8 @@
         "https://www.youtube.com/*"
       ],
       "js": [
-        "content.js"
+        "content.js",
+        "search.js"
       ],
       "css": [
         "styles.css"
